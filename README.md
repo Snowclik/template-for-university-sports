@@ -24,14 +24,11 @@ Su arquitectura combina **Astro 7** para una carga estática ultrarrápida, **Re
 
 ### ✦ Capturas de Pantalla
 
-> _Pendiente de añadir capturas de escritorio y móvil en `assets/screenshots/`._
-
-<!--
 <p align="center">
   <img src="./assets/screenshots/desktop-home.png" width="72%" alt="Vista de escritorio" />
-  <img src="./assets/screenshots/mobile-home.png" width="24%" alt="Vista móvil nativa" />
+  &nbsp;
+  <img src="./assets/screenshots/mobile-home.png" width="23%" alt="Vista móvil nativa" />
 </p>
--->
 
 ---
 

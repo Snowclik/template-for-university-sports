@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 72" width="1000" height="72" role="img" aria-label="Snowclik — template-for-university-sports v2.0.0">
+  <defs>
+    <linearGradient id="ftr-border" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#A78BFA" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="999" height="71" rx="14" fill="#070B14" stroke="url(#ftr-border)" stroke-width="1"/>
+  <text x="500" y="41" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" letter-spacing="1.4" fill="#94A3B8">✦  Snowclik  ·  template-for-university-sports  ·  v2.0.0</text>
+</svg>

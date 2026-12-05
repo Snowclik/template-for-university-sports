@@ -265,7 +265,7 @@ function LocalLeagueProvider({ children }: { children: React.ReactNode }) {
       deleteCollaborator,
       saveQuiniela,
       loadQuiniela,
-      seedConvex: async () => ({ seeded: false, reason: "Configura PUBLIC_CONVEX_URL en .env para sembrar Convex." }),
+      seedConvex: async () => ({ seeded: false, reason: "Configura CONVEX_URL en .env para sembrar Convex." }),
       resetLocalStore,
     }),
     [
@@ -379,7 +379,7 @@ function ConvexLeagueBridge({ convexUrl, children }: { convexUrl: string; childr
   return <LeagueContext.Provider value={value}>{children}</LeagueContext.Provider>;
 }
 
-const convexUrlEnv = (import.meta.env.PUBLIC_CONVEX_URL || "").trim();
+const convexUrlEnv = (import.meta.env.CONVEX_URL || "").trim();
 let sharedConvexClient: ConvexReactClient | null = null;
 if (convexUrlEnv) {
   sharedConvexClient = new ConvexReactClient(convexUrlEnv);

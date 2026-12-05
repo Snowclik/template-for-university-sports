@@ -1,7 +1,7 @@
 import { ClerkProvider } from "@clerk/react";
 import type { ReactNode } from "react";
 
-const CLERK_PUBLISHABLE_KEY = (import.meta.env.PUBLIC_CLERK_PUBLISHABLE_KEY || "").trim();
+const CLERK_PUBLISHABLE_KEY = (import.meta.env.CLERK_PUBLISHABLE_KEY || "").trim();
 
 export function hasClerkConfigured(): boolean {
   return Boolean(CLERK_PUBLISHABLE_KEY);

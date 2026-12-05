@@ -20,7 +20,7 @@ export interface ClerkUserLike {
 }
 
 export const SUPER_ADMIN_EMAIL = (
-  import.meta.env.PUBLIC_ADMIN_EMAIL || ""
+  import.meta.env.ADMIN_EMAIL || ""
 )
   .toLowerCase()
   .trim();

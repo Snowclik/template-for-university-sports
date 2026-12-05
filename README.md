@@ -54,7 +54,7 @@ Su arquitectura combina **Astro 7** para una carga estática ultrarrápida, **Re
 - **Tablas y calculadora de clasificación:** Soporte para múltiples grupos (*Combos*), estado automático de clasificación (asegurado, con opciones o eliminado) y cálculo de escenarios al interactuar con la posición.
 - **Quiniela estudiantil:** Pronósticos por jornada integrados con seguimiento en vivo.
 - **Panel de Administración oculto (`/admin`):**
-  - Control de acceso por roles (RBAC) con **Clerk** (`PUBLIC_ADMIN_EMAIL` y colaboradores con permisos granulares).
+  - Control de acceso por roles (RBAC) con **Clerk** (`ADMIN_EMAIL` y colaboradores con permisos granulares).
   - Marcador **En Vivo**, edición en línea de resultados y selector propio de fecha y hora en formato 12h.
 - **Sistema de accesibilidad y color dinámico:** Acento global en tokens `OKLCH` (`--color-primary-*`), temas (**Claro**, **Oscuro**, **Sistema**), modo **Astigmatismo**, **Alto contraste**, filtros para daltonismo y tipografía variable **Allo**.
 
@@ -71,11 +71,11 @@ Su arquitectura combina **Astro 7** para una carga estática ultrarrápida, **Re
 
 2. **Configurar las variables de entorno** copiando `.env.example` a `.env` (nunca subas `.env` al repositorio):
    ```env
-   PUBLIC_CONVEX_URL=
+   CONVEX_URL=
    CONVEX_DEPLOYMENT=
    CONVEX_DEPLOY_KEY=
-   PUBLIC_CLERK_PUBLISHABLE_KEY=
-   PUBLIC_ADMIN_EMAIL=
+   CLERK_PUBLISHABLE_KEY=
+   ADMIN_EMAIL=
    ```
 
 3. **Inicializar Convex y cargar los datos iniciales:**
@@ -120,7 +120,7 @@ El proyecto incluye `vercel.json` preconfigurado para **Astro + Bun**:
 }
 ```
 
-En **Vercel → Project Settings → Environment Variables**, añade `PUBLIC_CONVEX_URL`, `CONVEX_DEPLOY_KEY`, `PUBLIC_CLERK_PUBLISHABLE_KEY` y `PUBLIC_ADMIN_EMAIL`. Si migras un proyecto anterior de Vite, cambia el **Framework Preset** a **Astro** y el **Output Directory** a `dist`.
+En **Vercel → Project Settings → Environment Variables**, añade `CONVEX_URL`, `CONVEX_DEPLOY_KEY`, `CLERK_PUBLISHABLE_KEY` y `ADMIN_EMAIL` (todas pueden guardarse como **Secret / Sensitive**). Si migras un proyecto anterior de Vite, cambia el **Framework Preset** a **Astro** y el **Output Directory** a `dist`.
 
 ---
 

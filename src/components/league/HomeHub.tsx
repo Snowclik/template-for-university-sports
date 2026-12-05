@@ -317,12 +317,12 @@ function HomeHubContent() {
       {/* VISTA EDITORIAL COMPLETA DE ESCRITORIO (EXCLUSIVA PC >= 1024px)     */}
       {/* =================================================================== */}
       <div className="hidden lg:block">
-      {/* 1. HERO EDITORIAL UTP CRV + MARCADOR EN VIVO */}
+      {/* 1. HERO EDITORIAL CRV + MARCADOR EN VIVO */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-6 md:pt-12 pb-10 md:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-5 md:space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-100 text-primary-500 font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider">
-              <span>UTP · Centro Regional de Veraguas</span>
+              <span>CRV · Veraguas</span>
             </div>
 
             <h1 className="font-display font-bold text-4xl sm:text-5xl xl:text-7xl text-neutral-900 leading-[0.98] tracking-tight">

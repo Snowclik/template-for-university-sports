@@ -12,7 +12,7 @@ interface Props {
 
 const {
   title = "LigaCRV — Copa Universitaria",
-  description = "Marcadores en vivo, jornadas, tablas de posiciones y quiniela oficial del Deporte Universitario CRV.",
+  description = "Marcadores en vivo, jornadas, tablas de posiciones y quiniela estudiantil del Deporte Universitario CRV.",
   image = "/og-image.png",
 } = Astro.props;
 
@@ -187,7 +187,7 @@ const navLinks = [
                 Liga CRV
               </span>
               <span class="font-mono text-[10px] uppercase tracking-widest text-neutral-500 mt-0.5">
-                UTP · Veraguas
+                CRV · Veraguas
               </span>
             </div>
           </a>
@@ -245,8 +245,11 @@ const navLinks = [
 
       <footer class="hidden lg:block mt-20 border-t border-neutral-100 bg-white">
         <div class="max-w-7xl mx-auto px-6 lg:px-12 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div class="flex items-center gap-3">
+          <div class="flex flex-col gap-1">
             <span class="font-display font-bold text-2xl text-primary-500">Liga CRV</span>
+            <p class="text-xs text-neutral-500">
+              No es una web oficial de la Universidad Tecnológica de Panamá.
+            </p>
           </div>
 
           <div class="flex items-center gap-6 text-sm font-medium text-neutral-600">

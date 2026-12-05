@@ -13,7 +13,7 @@ const getEnv = (key, fallbackKey) =>
   ).trim();
 
 export default defineConfig({
-  site: getEnv("SITE_URL") || "https://ligautpcrv.vercel.app",
+  site: getEnv("SITE_URL") || "https://deporte.redcrv.org",
   trailingSlash: "ignore",
   server: {
     port: 4792,

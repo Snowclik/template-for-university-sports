@@ -12,14 +12,14 @@ interface Props {
 
 const {
   title = "LigaCRV — Copa Universitaria",
-  description = "Marcadores en vivo, resultados por jornada, tablas de posiciones por combo y quiniela estudiantil de la Liga CRV.",
+  description = "Marcadores en vivo, jornadas, tablas de posiciones y quiniela oficial del Deporte Universitario CRV.",
   image = "/og-image.png",
 } = Astro.props;
 
-const siteBase = Astro.site ?? new URL("https://ligautpcrv.vercel.app");
+const siteBase = Astro.site ?? new URL("https://deporte.redcrv.org");
 const canonicalUrl = new URL(Astro.url.pathname, siteBase).toString();
 const ogImageUrl = new URL(image, siteBase).toString();
-const ogImageAlt = "Liga CRV — Fútbol Universitario: marcadores en vivo, tablas y quiniela";
+const ogImageAlt = "Deporte Universitario CRV — Marcadores en vivo, jornadas, tablas y quiniela";
 
 const currentPath = Astro.url.pathname;
 
@@ -46,7 +46,7 @@ const navLinks = [
 
     <!-- Open Graph / Facebook / WhatsApp / Discord -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Liga CRV" />
+    <meta property="og:site_name" content="Deporte CRV" />
     <meta property="og:locale" content="es_PA" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />

@@ -107,7 +107,7 @@ function HomeHubContent() {
   );
 
   const latestWeek = matches.reduce((max, m) => Math.max(max, Number(m.semana) || 0), 0);
-  const latestMatches = matches.filter((m) => Number(m.semana) === latestWeek).slice(0, 6);
+  const latestMatches = matches.filter((m) => Number(m.semana) === latestWeek);
 
   return (
     <div className="w-full">
@@ -619,10 +619,10 @@ function HomeHubContent() {
               Temporada Oficial · Semana {latestWeek}
             </span>
             <h2 className="font-display font-bold text-4xl xl:text-5xl leading-tight">
-              Pulso directo de la liga en una sola vista.
+              Resumen oficial de la jornada.
             </h2>
             <p className="text-base opacity-75 leading-relaxed">
-              Cambia entre la cartelera próxima, los últimos marcadores cerrados y los cuatro mejores de cada combo sin recargar la página.
+              Consulta todos los marcadores de la última semana y los cuatro líderes de cada combo al instante.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <a
@@ -668,10 +668,10 @@ function HomeHubContent() {
                 })}
               </div>
 
-              <div className="min-h-[19.5rem] flex flex-col justify-between">
+              <div className="min-h-[21.5rem] flex flex-col justify-center">
                 {activeTab === "upcoming" && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 anim-panel">
-                    {upcomingMatches.slice(0, 6).map((up) => (
+                    {upcomingMatches.map((up) => (
                       <div
                         key={up.id}
                         className={`rounded-2xl border p-4 flex flex-col gap-2 transition-colors ${
@@ -701,34 +701,30 @@ function HomeHubContent() {
                 )}
 
                 {activeTab === "latest" && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 anim-panel">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 anim-panel">
                     {latestMatches.map((m) => (
-                      <div
+                      <button
                         key={m.id}
-                        className="rounded-2xl border border-neutral-200 p-4 flex flex-col justify-between gap-2"
+                        type="button"
+                        onClick={() => setSheetMatch({ kind: "played", match: m })}
+                        className="w-full text-left rounded-2xl border border-neutral-200 hover:border-primary-400 bg-white px-3.5 py-2.5 flex items-center justify-between gap-2 transition-colors cursor-pointer"
                       >
-                        <div className="flex items-center justify-between text-[11px] font-mono about-panel-muted">
-                          <span>Semana {m.semana}</span>
-                          <span>{m.estado}</span>
+                        <div className="flex items-center gap-2 min-w-0 flex-1">
+                          <div className={`w-7 h-7 rounded-full bg-white p-0.5 shrink-0 flex items-center justify-center ${getLogoRingClass(m.gh, m.ga)}`}>
+                            <img src={m.homeLogo} alt={m.home} className="w-full h-full object-contain" />
+                          </div>
+                          <span className="font-display font-bold text-xs truncate">{m.home}</span>
                         </div>
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2 min-w-0 flex-1">
-                            <div className={`w-8 h-8 rounded-full bg-white p-1 shrink-0 flex items-center justify-center ${getLogoRingClass(m.gh, m.ga)}`}>
-                              <img src={m.homeLogo} alt={m.home} className="w-full h-full object-contain" />
-                            </div>
-                            <span className="font-display font-bold text-xs truncate">{m.home}</span>
-                          </div>
-                          <div className="px-3 py-0.5 rounded-xl bg-neutral-100 text-neutral-900 font-mono font-bold text-xs tabular-nums shrink-0">
-                            {m.gh ?? "-"} : {m.ga ?? "-"}
-                          </div>
-                          <div className="flex items-center gap-2 min-w-0 flex-1 justify-end">
-                            <span className="font-display font-bold text-xs truncate text-right">{m.away}</span>
-                            <div className={`w-8 h-8 rounded-full bg-white p-1 shrink-0 flex items-center justify-center ${getLogoRingClass(m.ga, m.gh)}`}>
-                              <img src={m.awayLogo} alt={m.away} className="w-full h-full object-contain" />
-                            </div>
+                        <div className="px-2.5 py-0.5 rounded-xl bg-neutral-100 text-neutral-900 font-mono font-bold text-xs tabular-nums shrink-0">
+                          {m.gh ?? "-"} : {m.ga ?? "-"}
+                        </div>
+                        <div className="flex items-center gap-2 min-w-0 flex-1 justify-end">
+                          <span className="font-display font-bold text-xs truncate text-right">{m.away}</span>
+                          <div className={`w-7 h-7 rounded-full bg-white p-0.5 shrink-0 flex items-center justify-center ${getLogoRingClass(m.ga, m.gh)}`}>
+                            <img src={m.awayLogo} alt={m.away} className="w-full h-full object-contain" />
                           </div>
                         </div>
-                      </div>
+                      </button>
                     ))}
                   </div>
                 )}

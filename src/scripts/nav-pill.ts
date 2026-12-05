@@ -5,58 +5,23 @@ function matchRoute(pathname: string, href: string): boolean {
   return cleanPath === cleanHref || cleanPath.startsWith(`${cleanHref}/`);
 }
 
-function updateMobileTabs() {
-  const pathname = window.location.pathname;
-  const titleEl = document.getElementById("mobile-screen-title");
-  let matchedTitle = pathname.startsWith("/admin") ? "Control" : "Partidos";
-
-  document.querySelectorAll<HTMLAnchorElement>("[data-mobile-tab]").forEach((link) => {
-    const href = link.getAttribute("href") || "/";
-    const isActive = matchRoute(pathname, href);
-    link.dataset.active = isActive ? "true" : "false";
-    if (isActive) {
-      link.setAttribute("aria-current", "page");
-      if (link.dataset.title) matchedTitle = link.dataset.title;
-    } else {
-      link.removeAttribute("aria-current");
-    }
-  });
-
-  if (titleEl) titleEl.textContent = matchedTitle;
-}
-
-function updateNavIndicator(instant = false) {
-  updateMobileTabs();
-  const nav = document.querySelector<HTMLElement>("[data-sliding-nav]");
-  const pill = document.getElementById("nav-active-pill");
-  if (!nav || !pill) return;
-
-  const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"));
-  const pathname = window.location.pathname;
-
-  let activeLink: HTMLAnchorElement | null = null;
-
-  for (const link of links) {
-    const href = link.getAttribute("href") || "/";
-    const isActive = matchRoute(pathname, href);
-    if (isActive) {
-      activeLink = link;
-      link.setAttribute("aria-current", "page");
-      link.dataset.active = "true";
-    } else {
-      link.removeAttribute("aria-current");
-      link.dataset.active = "false";
-    }
-  }
-
+function positionPill(
+  container: HTMLElement | null,
+  pill: HTMLElement | null,
+  activeLink: HTMLAnchorElement | null,
+  instant = false,
+) {
+  if (!container || !pill) return;
   if (!activeLink) {
     pill.style.opacity = "0";
     return;
   }
 
-  const navRect = nav.getBoundingClientRect();
+  const containerRect = container.getBoundingClientRect();
   const linkRect = activeLink.getBoundingClientRect();
-  const left = linkRect.left - navRect.left;
+  if (containerRect.width === 0 || linkRect.width === 0) return;
+
+  const left = linkRect.left - containerRect.left;
   const width = linkRect.width;
 
   if (instant) {
@@ -70,10 +35,62 @@ function updateNavIndicator(instant = false) {
   pill.style.transform = `translate3d(${left}px, 0, 0)`;
 
   if (instant) {
-    // Force reflow so subsequent route swaps animate smoothly
     void pill.offsetWidth;
     pill.style.transition = "";
   }
+}
+
+function updateMobileTabs(instant = false, forcedHref?: string) {
+  const targetPath = forcedHref || window.location.pathname;
+  const titleEl = document.getElementById("mobile-screen-title");
+  let matchedTitle = targetPath.startsWith("/admin") ? "Control" : "Partidos";
+
+  const dock = document.querySelector<HTMLElement>("[data-mobile-dock]");
+  const dockPill = document.getElementById("mobile-dock-pill");
+  let activeTab: HTMLAnchorElement | null = null;
+
+  document.querySelectorAll<HTMLAnchorElement>("[data-mobile-tab]").forEach((link) => {
+    const href = link.getAttribute("href") || "/";
+    const isActive = matchRoute(targetPath, href);
+    link.dataset.active = isActive ? "true" : "false";
+    if (isActive) {
+      activeTab = link;
+      link.setAttribute("aria-current", "page");
+      if (link.dataset.title) matchedTitle = link.dataset.title;
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+
+  if (titleEl) titleEl.textContent = matchedTitle;
+  positionPill(dock, dockPill, activeTab, instant);
+}
+
+function updateNavIndicator(instant = false, forcedHref?: string) {
+  updateMobileTabs(instant, forcedHref);
+  const nav = document.querySelector<HTMLElement>("[data-sliding-nav]");
+  const pill = document.getElementById("nav-active-pill");
+  if (!nav || !pill) return;
+
+  const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"));
+  const targetPath = forcedHref || window.location.pathname;
+
+  let activeLink: HTMLAnchorElement | null = null;
+
+  for (const link of links) {
+    const href = link.getAttribute("href") || "/";
+    const isActive = matchRoute(targetPath, href);
+    if (isActive) {
+      activeLink = link;
+      link.setAttribute("aria-current", "page");
+      link.dataset.active = "true";
+    } else {
+      link.removeAttribute("aria-current");
+      link.dataset.active = "false";
+    }
+  }
+
+  positionPill(nav, pill, activeLink, instant);
 }
 
 let initialized = false;
@@ -83,8 +100,19 @@ export function initSlidingNav() {
   initialized = true;
 }
 
+document.addEventListener("click", (event) => {
+  const target = event.target as HTMLElement | null;
+  const link = target?.closest<HTMLAnchorElement>("[data-mobile-tab], [data-nav-link]");
+  if (!link) return;
+  const href = link.getAttribute("href");
+  if (href) {
+    updateNavIndicator(false, href);
+  }
+});
+
 document.addEventListener("astro:page-load", () => updateNavIndicator(false));
 document.addEventListener("astro:after-swap", () => updateNavIndicator(false));
 window.addEventListener("resize", () => updateNavIndicator(true));
+window.addEventListener("orientationchange", () => updateNavIndicator(true));
 
 initSlidingNav();

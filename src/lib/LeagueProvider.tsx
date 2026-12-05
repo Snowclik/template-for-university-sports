@@ -287,6 +287,36 @@ function LocalLeagueProvider({ children }: { children: React.ReactNode }) {
   return <LeagueContext.Provider value={value}>{children}</LeagueContext.Provider>;
 }
 
+const SESSION_CACHE_KEY = "ligacrv_convex_snapshot_cache_v2";
+let cachedRemoteSnapshot: LeagueSnapshot | null = null;
+
+function readSessionCachedSnapshot(): LeagueSnapshot | null {
+  if (cachedRemoteSnapshot) return cachedRemoteSnapshot;
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = sessionStorage.getItem(SESSION_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as LeagueSnapshot;
+    if (parsed && Array.isArray(parsed.teams) && parsed.teams.length > 0) {
+      cachedRemoteSnapshot = parsed;
+      return parsed;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function writeSessionCachedSnapshot(snap: LeagueSnapshot) {
+  cachedRemoteSnapshot = snap;
+  if (typeof window === "undefined") return;
+  try {
+    sessionStorage.setItem(SESSION_CACHE_KEY, JSON.stringify(snap));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
 function ConvexLeagueBridge({ convexUrl, children }: { convexUrl: string; children: React.ReactNode }) {
   const remoteSnapshot = useQuery(getSnapshotRef, {});
   const mutateUpsertMatch = useMutation(upsertMatchRef);
@@ -299,8 +329,15 @@ function ConvexLeagueBridge({ convexUrl, children }: { convexUrl: string; childr
   const mutateQuiniela = useMutation(saveQuinielaRef);
   const mutateSeed = useMutation(seedAllRef);
 
-  const fallback = useMemo(() => getInitialSnapshot(), []);
+  const fallback = useMemo(() => readSessionCachedSnapshot() || getInitialSnapshot(), []);
   const hasRemoteData = Boolean(remoteSnapshot && remoteSnapshot.teams.length > 0);
+
+  useEffect(() => {
+    if (hasRemoteData && remoteSnapshot) {
+      writeSessionCachedSnapshot(remoteSnapshot);
+    }
+  }, [hasRemoteData, remoteSnapshot]);
+
   const snapshot = hasRemoteData && remoteSnapshot ? remoteSnapshot : fallback;
 
   const value = useMemo<LeagueContextValue>(

@@ -5,12 +5,21 @@ import { canUserAccessDashboard } from "@/lib/authAdmin";
 import { LeagueProvider, useLeague } from "@/lib/LeagueProvider";
 
 function HeaderAuthInner() {
-  const { user } = useUser();
+  const { user, isLoaded } = useUser();
   const { snapshot } = useLeague();
   const isAdmin = canUserAccessDashboard(user, snapshot.collaborators || []);
 
+  if (!isLoaded) {
+    return (
+      <div
+        aria-hidden="true"
+        className="w-[82px] lg:w-[104px] h-8 lg:h-9 rounded-full bg-neutral-100/80 animate-pulse"
+      />
+    );
+  }
+
   return (
-    <div className="flex items-center gap-2.5">
+    <div className="min-w-[82px] lg:min-w-[104px] flex items-center justify-end gap-2">
       <Show when="signed-out">
         <SignInButton mode="modal" withSignUp={true}>
           <button

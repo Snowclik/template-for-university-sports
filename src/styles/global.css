@@ -139,40 +139,52 @@ html[data-a11y-custom-hue="true"] {
 @keyframes extera-page-out {
   from {
     opacity: 1;
-    transform: translateY(0);
-    filter: blur(0px);
+    transform: translate3d(0, 0, 0);
   }
   to {
     opacity: 0;
-    transform: translateY(-6px);
-    filter: blur(2px);
+    transform: translate3d(0, -4px, 0);
   }
 }
 
 @keyframes extera-page-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
-    filter: blur(2px);
+    transform: translate3d(0, 6px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
-    filter: blur(0px);
+    transform: translate3d(0, 0, 0);
   }
 }
 
-::view-transition-group(*) {
-  animation-duration: 240ms;
-  animation-timing-function: var(--ease-out-strong);
+::view-transition-group(site-header),
+::view-transition-group(mobile-top-bar),
+::view-transition-group(mobile-tab-bar) {
+  animation: none !important;
+  z-index: 50;
+}
+
+::view-transition-old(site-header),
+::view-transition-new(site-header),
+::view-transition-old(mobile-top-bar),
+::view-transition-new(mobile-top-bar),
+::view-transition-old(mobile-tab-bar),
+::view-transition-new(mobile-tab-bar) {
+  animation: none !important;
+}
+
+::view-transition-group(page-content) {
+  animation-duration: 220ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 ::view-transition-old(page-content) {
-  animation: extera-page-out 160ms var(--ease-out-strong) both;
+  animation: extera-page-out 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 ::view-transition-new(page-content) {
-  animation: extera-page-in 240ms var(--ease-out-strong) both;
+  animation: extera-page-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .a11y-hue-slider {
@@ -607,18 +619,34 @@ html[data-a11y-contrast="astigmatism"] .vaul-sheet {
   isolation: isolate;
 }
 
+#mobile-dock-pill {
+  position: absolute;
+  top: 0.375rem;
+  bottom: 0.375rem;
+  left: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow:
+    inset 0 1px 1.5px 0 rgba(255, 255, 255, 1),
+    0 4px 10px -2px rgba(15, 23, 42, 0.08);
+  will-change: transform, width;
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+}
+
 .liquid-glass-item {
   color: rgba(23, 23, 23, 0.52);
   border: 1px solid transparent;
 }
 
 .liquid-glass-item[data-active="true"] {
-  background: rgba(255, 255, 255, 0.88);
-  border-color: rgba(255, 255, 255, 0.95);
   color: var(--color-primary-500);
-  box-shadow:
-    inset 0 1px 1.5px 0 rgba(255, 255, 255, 1),
-    0 4px 10px -2px rgba(15, 23, 42, 0.08);
 }
 
 html[data-a11y-theme="dark"] .mobile-app-topbar {
@@ -635,13 +663,19 @@ html[data-a11y-theme="dark"] .liquid-glass-dock {
     inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.22);
 }
 
+html[data-a11y-theme="dark"] #mobile-dock-pill {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.22),
+    0 4px 12px -2px rgba(0, 0, 0, 0.35);
+}
+
 html[data-a11y-theme="dark"] .liquid-glass-item {
   color: rgba(244, 244, 245, 0.55);
 }
 
 html[data-a11y-theme="dark"] .liquid-glass-item[data-active="true"] {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.24);
   color: var(--color-primary-400);
 }
 
@@ -655,6 +689,11 @@ html[data-a11y-contrast="astigmatism"] .liquid-glass-dock {
   border-color: #DDD6C7;
 }
 
+html[data-a11y-contrast="astigmatism"] #mobile-dock-pill {
+  background: rgba(255, 252, 245, 0.94);
+  border-color: #DDD6C7;
+}
+
 /* Optimización para móviles en horizontal (landscape de baja altura) */
 @media (max-height: 520px) and (orientation: landscape) {
   .mobile-app-topbar {
@@ -665,6 +704,10 @@ html[data-a11y-contrast="astigmatism"] .liquid-glass-dock {
   }
   .liquid-glass-dock {
     padding: 0.25rem;
+  }
+  #mobile-dock-pill {
+    top: 0.25rem;
+    bottom: 0.25rem;
   }
   .liquid-glass-item {
     width: 3rem;
